@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fa">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cobra Decision</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap");
+      body {
+        font-family: "Vazirmatn", sans-serif;
+        direction: rtl;
+        background-color: #0f172a;
+        color: #e2e8f0;
+        overflow-x: hidden;
+      }
+      .hero-section {
+        background: linear-gradient(135deg, #1e40af, #7c3aed);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-text {
+        animation: fadeInUp 1s ease-out;
+      }
+      .hero-image {
+        animation: rotateIn 1.5s ease-out;
+      }
+      .topic-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        background: #1e293b;
+        border: 1px solid #4b5563;
+      }
+      .topic-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      }
+      .meetup-section {
+        background: #1e293b;
+        padding: 2rem;
+        border-radius: 1rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+      .cta-button {
+        transition: all 0.3s ease;
+      }
+      .cta-button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+      }
+      .circuit-animation {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: 0;
+        opacity: 0.1;
+        background: url("image.jpg") no-repeat center/cover;
+        animation: pulse 10s infinite;
+      }
+      @keyframes fadeInUp {
+        from {
+          transform: translateY(50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      @keyframes rotateIn {
+        from {
+          transform: rotate(360deg) scale(0);
+          opacity: 0;
+        }
+        to {
+          transform: rotate(0) scale(1);
+          opacity: 1;
+        }
+      }
+      @keyframes pulse {
+        0% {
+          opacity: 0.1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+        100% {
+          opacity: 0.1;
+        }
+      }
+      @media (max-width: 768px) {
+        .hero-section {
+          flex-direction: column;
+          text-align: center;
+        }
+        .hero-image img {
+          max-width: 50%;
+        }
+        .topic-card {
+          margin-bottom: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Hero Section -->
+    <section class="hero-section relative">
+      <div class="circuit-animation"></div>
+      <div class="flex flex-col justif-center item-center lg:flex-row z-10 m-10 gap-10">
+        <div class="flex flex-col text-center item-center justify-center hero-text">
+          <p class="text-3xl font-bold mb-6">دورهمی برای متخصصین کامپیوتر، از متخصصین نرم‌افزار تا دوآپس و هوش مصنوعی</p>
+          <p class="text-base mb-8">
+            هر هفته در میت‌های آنلاین دور هم جمع می‌شیم و درباره موضوعات جذاب
+            حوزه کامپیوتر مثل هوش مصنوعی، برنامه‌نویسی، دوآپس و طراحی UI گپ
+            می‌زنیم!
+          </p>
+          <a
+            href="https://t.me/cobradecision"
+            target="_blank"
+            class="cta-button bg-purple-500 text-white px-6 py-3 rounded-full font-semibold"
+            >عضو کانال شو!</a
+          >
+        </div>
+        <div class="hero-image1">
+          <img
+            src="Cobra_Desicion_No_Background.png"
+            alt="تصمیم کبرا"
+            class="px-20 rounded-lg"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Meetup Section -->
+    <section id="meetup" class="py-16">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">میت بعدی ما</h2>
+        <div class="meetup-section mx-auto max-w-2xl text-center">
+          <h3 id="meetup-title" class="text-2xl font-semibold mb-4">
+            آموزش اصول رزومه‌نویسی
+          </h3>
+          <img
+            id="meetup-image"
+            src="https://via.placeholder.com/600x300?text=رزومه‌نویسی"
+            alt="میت بعدی"
+            class="rounded-lg mb-4 mx-auto"
+          />
+          <p id="meetup-presenter" class="mb-4"></p>
+          <p id="meetup-questions" class="mb-4"></p>
+          <a
+            href="https://t.me/cobradecision"
+            target="_blank"
+            class="cta-button bg-purple-500 text-white px-6 py-3 rounded-full font-semibold"
+            >جزئیات بیشتر در تلگرام</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Past Topics Section -->
+    <section class="py-16 bg-gray-800">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">
+          موضوعات قبلی میت‌ها
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="topic-card p-6 rounded-lg text-center">
+            <h3 class="text-xl font-semibold mb-4">پروتکل SMTP</h3>
+            <p>بررسی عملکرد پروتکل SMTP و کاربردهای آن در سیستم‌های ایمیلی</p>
+            <p class="mt-4 text-sm text-gray-400">ارائه‌دهنده: رضا شاهمرادی</p>
+          </div>
+          <div class="topic-card p-6 rounded-lg text-center">
+            <h3 class="text-xl font-semibold mb-4">طراحی بهینه UI</h3>
+            <p>اصول طراحی رابط کاربری جذاب و کاربرپسند برای اپلیکیشن‌ها</p>
+            <p class="mt-4 text-sm text-gray-400">ارائه‌دهنده: رضا شاهمرادی</p>
+          </div>
+          <div class="topic-card p-6 rounded-lg text-center">
+            <h3 class="text-xl font-semibold mb-4">مهندسی معکوس</h3>
+            <p>ابزارها و روش‌های مهندسی معکوس انواع نرم‌افزارها و بازی ها</p>
+            <p class="mt-4 text-sm text-gray-400">ارائه‌دهنده: محسن باقری</p>
+          </div>
+          <div class="topic-card p-6 rounded-lg text-center">
+            <h3 class="text-xl font-semibold mb-4">ورود به دنیای بازی‌سازی</h3>
+            <p>معرفی موتور های بازی سازی و ساخت یک بازی ساده به صورت لایو</p>
+            <p class="mt-4 text-sm text-gray-400">ارائه‌دهنده: پارسا دهقانی</p>
+          </div>
+          <div class="topic-card p-6 rounded-lg text-center">
+            <h3 class="text-xl font-semibold mb-4">
+              مستند سازی: مرحله تقابل مهندس نرم‌افزار و مهندس صنایع
+            </h3>
+            <p>
+              معرفی تکنیک ها و روش های مدیریت پروژه ها به ویژه پروژه های
+              نرم‌افزاری در صنعت
+            </p>
+            <p class="mt-4 text-sm text-gray-400">ارائه‌دهنده: علی حسینی</p>
+          </div>
+          <div class="topic-card p-6 rounded-lg text-center">
+            <h3 class="text-xl font-semibold mb-4">معرفی و نحوه کار DNS</h3>
+            <p>معرفی DNS و معرفی بخش های متفاوت این سرویس در انواع سیستم عامل ها و انواع CDN ها</p>
+            <p class="mt-4 text-sm text-gray-400">ارائه‌دهنده: رضا شاهمرادی</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-900">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-12">با ما در ارتباط باشید</h2>
+        <p class="mb-4">
+          برای عضویت در کانال و شرکت در میت‌های هفتگی، به تلگرام ما سر بزنید!
+        </p>
+        <a
+          href="https://t.me/cobradecision"
+          target="_blank"
+          class="cta-button bg-purple-500 text-white px-6 py-3 rounded-full font-semibold"
+          >ورود به کانال تلگرام</a
+        >
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 bg-black text-white text-center">
+      <p>&copy; 1404 تصمیم کبرا. تمامی حقوق محفوظ است.</p>
+    </footer>
+
+    <script>
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute("href")).scrollIntoView({
+            behavior: "smooth",
+          });
+        });
+      });
+
+      // Function to update meetup section
+      function updateMeetup(title, image, description, presenter, questions) {
+        document.getElementById("meetup-title").textContent = title;
+        document.getElementById("meetup-image").src = image;
+        document.getElementById("meetup-image").alt = title;
+        document.getElementById("meetup-description").textContent = description;
+        document.getElementById(
+          "meetup-presenter"
+        ).textContent = `ارائه‌دهنده: ${presenter}`;
+      }
+
+      // Example: Update meetup content (you can call this with new data weekly)
+      updateMeetup(
+        "آموزش اصول رزومه‌نویسی",
+        "meetPic.jpg",
+        "وبینار آموزشی اصول رزومه نویسی",
+        "رها محمودی"
+      );
+
+      // Parallax effect for hero section
+      window.addEventListener("scroll", function () {
+        const hero = document.querySelector(".hero-section");
+        let scrollPosition = window.pageYOffset;
+        hero.style.backgroundPositionY = scrollPosition * 0.5 + "px";
+      });
+    </script>
+  </body>
+</html>
